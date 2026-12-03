@@ -78,3 +78,4 @@ BEGIN
     RETURN v_review_id;
 
 END;
+$$;
