@@ -61,3 +61,26 @@ async function createReview(rating, reviewText) {
         alert("Unable to submit review. Please try again.");
     }
 }
+
+const productName = localStorage.getItem("selectedProductName");
+
+document.getElementById("productName").textContent =
+    productName || "Selected Product";
+
+const form = document.getElementById("reviewForm");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const rating = document.getElementById("rating").value;
+    const reviewText = document.getElementById("reviewText").value;
+
+    const button = form.querySelector("button[type='submit']");
+    button.disabled = true;
+
+    try {
+        await createReview(rating, reviewText);
+    } finally {
+        button.disabled = false;
+    }
+});

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Review</title>
+</head>
+<body>
+
+    <nav>
+        Welcome, <span id="navUsername"></span>
+    </nav>
+
+    <h1>Write a Review</h1>
+
+    <h3 id="productName"></h3>
+
+    <form id="reviewForm">
+
+        <label for="rating">Rating</label>
+        <select id="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very Poor</option>
+        </select>
+
+        <p>
+            <label for="reviewText">Review</label>
+        </p>
+
+        <textarea id="reviewText" required></textarea>
+
+        <p>
+            <button type="submit">Submit Review</button>
+        </p>
+
+    </form>
+
+    <a href="/product/retrieve">Back to Products</a>
+
+    <script src="/review/create/script.js"></script>
+
+</body>
+</html>
