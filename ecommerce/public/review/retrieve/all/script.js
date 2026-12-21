@@ -65,7 +65,26 @@ function renderReviews(reviews) {
         const comment = document.createElement("p");
         comment.textContent = review.reviewText;
 
-        card.append(product, rating, comment);
-        container.appendChild(card);
+        // Create edit link
+const editLink = document.createElement("a");
+editLink.textContent = "Edit Review";
+editLink.className = "btn-edit";
+editLink.href = `/review/update?id=${encodeURIComponent(review.reviewId)}`;
+
+// Create delete link
+const deleteLink = document.createElement("a");
+deleteLink.textContent = "Delete Review";
+deleteLink.className = "btn-delete";
+deleteLink.href = `/review/delete?id=${encodeURIComponent(review.reviewId)}`;
+
+// Group review actions
+const actions = document.createElement("div");
+actions.className = "review-actions";
+
+actions.append(editLink, " | ", deleteLink);
+
+// Display review card
+card.append(product, rating, comment, actions);
+container.appendChild(card);
     });
 }
