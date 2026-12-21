@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Review</title>
+</head>
+<body>
+
+    <nav>
+        Welcome, <span id="navUsername"></span>
+    </nav>
+
+    <h1>Edit Review</h1>
+
+    <h3 id="productName"></h3>
+
+    <form id="updateForm">
+
+        <label for="rating">Rating</label>
+
+        <select id="rating" required>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very Poor</option>
+        </select>
+
+        <p>
+            <label for="reviewText">Review</label>
+        </p>
+
+        <textarea id="reviewText" required></textarea>
+
+        <p>
+            <button type="submit" id="saveButton" disabled>
+                Save Changes
+            </button>
+        </p>
+
+    </form>
+
+    <a href="/review/retrieve/all">Back to My Reviews</a>
+
+    <script src="/review/update/script.js"></script>
+
+</body>
+</html>
