@@ -55,3 +55,66 @@ async function deleteReview(reviewId) {
         alert("Unable to delete review. Please try again.");
     }
 }
+
+// Retrieve review details before deletion
+async function loadReviewForDeletion() {
+    const token = localStorage.getItem("token");
+
+    const params = new URLSearchParams(window.location.search);
+    const reviewId = Number(params.get("id"));
+
+    if (!Number.isSafeInteger(reviewId) || reviewId <= 0) {
+        alert("Invalid review ID.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/review/retrieve/all", {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert(data.message || "Failed to load review.");
+            return;
+        }
+
+        const review = data.reviews.find(
+            item => Number(item.reviewId) === reviewId
+        );
+
+        if (!review) {
+            alert("Review not found.");
+            return;
+        }
+
+        document.getElementById("productName").textContent =
+            review.productName;
+
+        document.getElementById("rating").textContent =
+            `Rating: ${review.rating}/5`;
+
+        document.getElementById("reviewText").textContent =
+            review.reviewText;
+
+        const button = document.getElementById("deleteButton");
+        button.disabled = false;
+
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+
+            try {
+                await deleteReview(reviewId);
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    } catch (err) {
+        console.error(err);
+        alert("Unable to load review details.");
+    }
+}
