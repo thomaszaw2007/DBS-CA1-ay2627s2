@@ -20,13 +20,25 @@ const toCamelCase = (str) =>
   str.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
 
 const transformKeys = (obj) => {
-  if (Array.isArray(obj)) return obj.map(transformKeys);
-  if (obj !== null && typeof obj === "object") {
-    return Object.fromEntries(
-      Object.entries(obj).map(([k, v]) => [toCamelCase(k), transformKeys(v)])
-    );
-  }
-  return obj;
+
+    if (obj instanceof Date || Buffer.isBuffer(obj)) {
+        return obj;
+    }
+
+    if (Array.isArray(obj)) {
+        return obj.map(transformKeys);
+    }
+
+    if (obj !== null && typeof obj === "object") {
+        return Object.fromEntries(
+            Object.entries(obj).map(([k, v]) => [
+                toCamelCase(k),
+                transformKeys(v)
+            ])
+        );
+    }
+
+    return obj;
 };
 
 const query = async (text, params) => {
