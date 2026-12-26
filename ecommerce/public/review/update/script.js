@@ -7,7 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const username = localStorage.getItem("username") || "User";
-    document.getElementById("navUsername").textContent = username;
+    const navUsername = document.getElementById("navUsername");
+
+    if (navUsername) {
+        navUsername.textContent = username;
+    }
+
+    loadReviewForDeletion();
 });
 
 // Update an existing review
