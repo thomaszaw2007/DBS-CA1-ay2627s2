@@ -2,7 +2,9 @@ const commentModel = require("../models/commentModel");
 
 // Validate ID
 const isValidId = (id) => {
-    return Number.isInteger(id) && id > 0 && id <= 2147483647;
+    return Number.isInteger(id) &&
+        id > 0 &&
+        id <= 2147483647;
 };
 
 // Handle database errors
@@ -22,26 +24,34 @@ const handleError = (err, res) => {
     });
 };
 
-// Create comment
+// Create a comment or reply
 const createComment = async (req, res) => {
     try {
         const memberId = req.user.id;
-        const { reviewId, commentText } = req.body;
 
-        if (!isValidId(reviewId) ||
-            typeof commentText !== "string" ||
-            !commentText.trim()) {
+        const {
+            reviewId,
+            commentText,
+            parentCommentId = null
+        } = req.body;
 
+        if (
+            !isValidId(reviewId) ||
+            (parentCommentId !== null &&
+                !isValidId(parentCommentId)) ||
+            typeof commentText !== "string"
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid review ID or comment text."
+                message: "Invalid comment request."
             });
         }
 
         const comment = await commentModel.createComment(
             memberId,
             reviewId,
-            commentText.trim()
+            commentText,
+            parentCommentId
         );
 
         res.status(201).json({
@@ -79,7 +89,7 @@ const getComments = async (req, res) => {
     }
 };
 
-// Delete comment
+// Delete a comment
 const deleteComment = async (req, res) => {
     try {
         const memberId = req.user.id;
