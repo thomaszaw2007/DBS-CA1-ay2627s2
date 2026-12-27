@@ -1,131 +1,176 @@
 let allProducts = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-  const username = localStorage.getItem("username") || "User";
-  document.getElementById("navUsername").textContent = username;
+    const username = localStorage.getItem("username") || "User";
 
-  const token = localStorage.getItem("token");
-  if (!token) {
-    window.location.href = "/auth/login";
-    return;
-  }
-  loadProducts();
+    document.getElementById("navUsername").textContent = username;
+
+    if (!localStorage.getItem("token")) {
+        window.location.href = "/auth/login";
+        return;
+    }
+
+    loadProducts();
 });
 
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
-}
-
 async function loadProducts() {
-  const token = localStorage.getItem("token");
-  try {
-    const res = await fetch("/api/product/retrieve/all", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    const data = await res.json();
-    if (data.success) {
-      allProducts = data.products;
-      renderProducts(allProducts);
-    } else {
-      showError(data.message);
+    const token = localStorage.getItem("token");
+
+    try {
+        const response = await fetch("/api/product/retrieve/all", {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            allProducts = data.products;
+            renderProducts(allProducts);
+        } else {
+            showError(data.message);
+        }
+
+    } catch (err) {
+        showError("Failed to load products.");
     }
-  } catch (err) {
-    showError("Failed to load products. Please try again.");
-  }
 }
 
+// Display product cards
 function renderProducts(products) {
-  const grid = document.getElementById("productGrid");
-  const countEl = document.getElementById("productCount");
+    const grid = document.getElementById("productGrid");
 
-  countEl.textContent = `Showing ${products.length} product${products.length !== 1 ? "s" : ""}`;
+    document.getElementById("productCount").textContent =
+        `Showing ${products.length} products`;
 
-  if (products.length === 0) {
-    grid.innerHTML = `
-      <div class="no-results">
-        <div class="no-results-icon">🔍</div>
-        <h3>No products found</h3>
-        <p>Try adjusting your search or filter.</p>
-      </div>`;
-    return;
-  }
+    grid.replaceChildren();
 
-  grid.innerHTML = products.map((p) => {
-    const stockClass = p.stockQuantity === 0 ? "out" : p.stockQuantity < 20 ? "low" : "";
-    const stockLabel = p.stockQuantity === 0 ? "Out of Stock" : `${p.stockQuantity} in stock`;
-    return `
-      <div class="product-card">
-        <div class="product-image-wrapper">
-          <div class="product-image-placeholder">🍶</div>
-          <span class="product-type-badge">${p.productType || "Bottle"}</span>
-        </div>
-        <div class="product-body">
-          <div class="product-name">${p.name}</div>
-          <div class="product-description">${p.description || "No description available."}</div>
-          <div class="product-country">🌏 Made in ${p.country || "N/A"}</div>
-          <div class="product-meta">
-            <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
-            <span class="product-stock ${stockClass}">${stockLabel}</span>
-          </div>
-          <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
-            ✍️ Write a Review
-          </button>
-        </div>
-      </div>`;
-  }).join("");
+    if (!products.length) {
+        grid.textContent = "No products found.";
+        return;
+    }
+
+    products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        // Static card structure
+        card.innerHTML = `
+            <div class="product-image-wrapper">
+                <div class="product-image-placeholder">🍶</div>
+                <span class="product-type-badge"></span>
+            </div>
+            <div class="product-body">
+                <div class="product-name"></div>
+                <div class="product-description"></div>
+                <div class="product-country"></div>
+                <div class="product-meta">
+                    <span class="product-price"></span>
+                    <span class="product-stock"></span>
+                </div>
+                <button class="btn-review view-button">
+                    View Reviews & Comments
+                </button>
+                <button class="btn-review write-button">
+                    Write a Review
+                </button>
+            </div>
+        `;
+
+        card.querySelector(".product-name").textContent =
+            product.name;
+
+        card.querySelector(".product-description").textContent =
+            product.description || "No description available.";
+
+        card.querySelector(".product-type-badge").textContent =
+            product.productType || "Bottle";
+
+        card.querySelector(".product-country").textContent =
+            `Made in ${product.country || "N/A"}`;
+
+        card.querySelector(".product-price").textContent =
+            `S$${Number(product.unitPrice).toFixed(2)}`;
+
+        const stock = Number(product.stockQuantity);
+        const stockLabel = card.querySelector(".product-stock");
+
+        stockLabel.textContent =
+            stock === 0 ? "Out of Stock" : `${stock} in stock`;
+
+        if (stock === 0) {
+            stockLabel.classList.add("out");
+        } else if (stock < 20) {
+            stockLabel.classList.add("low");
+        }
+
+        const viewButton = card.querySelector(".view-button");
+
+        viewButton.style.marginBottom = "8px";
+
+        viewButton.addEventListener("click", () => {
+            window.location.href =
+                `/product/retrieve/detail/?id=${product.id}`;
+        });
+
+        card.querySelector(".write-button")
+            .addEventListener("click", () => {
+                goToReview(product.id, product.name);
+            });
+
+        grid.appendChild(card);
+    });
 }
 
+// Search, filter and sort products
 function filterProducts() {
-  const search = document.getElementById("searchInput").value.toLowerCase();
-  const category = document.getElementById("categoryFilter").value;
-  const sort = document.getElementById("sortFilter").value;
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
 
-  let filtered = allProducts.filter((p) => {
-    const matchSearch =
-      p.name.toLowerCase().includes(search) ||
-      (p.description && p.description.toLowerCase().includes(search));
-    const matchCategory = !category || p.productType === category;
-    return matchSearch && matchCategory;
-  });
+    const category = document.getElementById("categoryFilter").value;
+    const sort = document.getElementById("sortFilter").value;
 
-  if (sort === "price-asc") filtered.sort((a, b) => a.unitPrice - b.unitPrice);
-  else if (sort === "price-desc") filtered.sort((a, b) => b.unitPrice - a.unitPrice);
-  else if (sort === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+    const filtered = allProducts.filter(product => {
+        const matchesSearch =
+            (product.name || "").toLowerCase().includes(search) ||
+            (product.description || "").toLowerCase().includes(search);
 
-  renderProducts(filtered);
+        const matchesCategory =
+            !category || product.productType === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (sort === "price-asc") {
+        filtered.sort((a, b) => a.unitPrice - b.unitPrice);
+    } else if (sort === "price-desc") {
+        filtered.sort((a, b) => b.unitPrice - a.unitPrice);
+    } else if (sort === "name-asc") {
+        filtered.sort((a, b) =>
+            (a.name || "").localeCompare(b.name || "")
+        );
+    }
+
+    renderProducts(filtered);
 }
 
+// Navigate to review creation
 function goToReview(productId, productName) {
-  localStorage.setItem("selectedProductId", productId);
-  localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-  window.location.href = "/review/create";
+    localStorage.setItem("selectedProductId", productId);
+    localStorage.setItem("selectedProductName", productName);
+
+    window.location.href = "/review/create";
 }
 
 function logout() {
-  localStorage.clear();
-  window.location.href = "/auth/login";
+    localStorage.clear();
+    window.location.href = "/auth/login";
 }
 
-function showError(msg) {
-  const el = document.getElementById("message");
-  el.textContent = msg;
-  el.className = "message error";
+function showError(message) {
+    const element = document.getElementById("message");
+
+    element.textContent = message;
+    element.className = "message error";
 }

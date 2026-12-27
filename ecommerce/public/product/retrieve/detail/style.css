@@ -1,0 +1,126 @@
+.detail-card,
+.review-card {
+    background: white;
+    padding: 24px;
+    margin: 20px 0;
+    border: 1px solid #dce3ea;
+    border-radius: 12px;
+}
+
+.detail-card h1 {
+    margin-bottom: 12px;
+    color: #0f4c75;
+}
+
+#productDescription {
+    color: #666;
+    line-height: 1.6;
+}
+
+#productPrice {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1b6ca8;
+    margin: 15px 0;
+}
+
+.review-rating {
+    color: #b7791f;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.review-text {
+    margin: 15px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.comments {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.comment-item {
+    border-left: 2px solid #cbd5e1;
+    padding: 12px;
+    margin: 12px 0;
+    background: #f8fafc;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.comment-item p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.comment-date {
+    display: block;
+    color: #888;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.nested-comments {
+    margin-left: 10px;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.detail-main button {
+    background: #1b6ca8;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    margin: 5px 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.detail-main button:hover {
+    opacity: 0.85;
+}
+
+.detail-main button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.detail-main .delete-comment {
+    background: #dc2626;
+}
+
+#message,
+.form-error {
+    color: #dc2626;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .detail-card,
+    .review-card {
+        padding: 16px;
+    }
+
+    .nested-comments {
+        margin-left: 4px;
+    }
+}
