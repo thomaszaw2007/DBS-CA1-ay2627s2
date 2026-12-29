@@ -76,7 +76,7 @@
           <div class="stat-icon" style="background:#d4edda;">💰</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
+            <div class="stat-label">Completed Order Revenue</div>
           </div>
         </div>
         <div class="stat-card">
@@ -90,7 +90,7 @@
           <div class="stat-icon" style="background:#f8d7da;">📈</div>
           <div class="stat-info">
             <div class="stat-value" id="statAvgOrder">–</div>
-            <div class="stat-label">Avg Order Value</div>
+            <div class="stat-label">Avg Completed Order Value</div>
           </div>
         </div>
       </div>
@@ -228,6 +228,28 @@
           </table>
         </div>
       </div>
+
+      <div class="table-panel">
+    <div class="table-panel-header">
+        <h2 class="table-panel-title">Product Sales Summary</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Total Orders</th>
+                    <th>Total Quantity</th>
+                    <th>Total Order Value</th>
+                </tr>
+            </thead>
+
+            <tbody id="productSummaryBody"></tbody>
+        </table>
+    </div>
+</div>
 
     </main>
   </div>
