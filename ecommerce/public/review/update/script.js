@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         navUsername.textContent = username;
     }
 
-    loadReviewForDeletion();
+    loadReview();
 });
 
 // Update an existing review

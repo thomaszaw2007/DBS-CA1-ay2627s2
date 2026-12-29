@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navUsername) {
         navUsername.textContent = username;
     }
+
+    loadReviewForDeletion();
 });
 
 // Delete an existing review after confirmation
