@@ -5,11 +5,8 @@ const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
 
 // Validate review input
 const isValidReview = (rating, reviewText) => {
-    return Number.isInteger(rating)
-        && rating >= 1
-        && rating <= 5
-        && typeof reviewText === "string"
-        && reviewText.trim().length > 0;
+    return (rating === null || Number.isInteger(rating))
+        && (reviewText === null || typeof reviewText === "string");
 };
 
 // Handle database errors

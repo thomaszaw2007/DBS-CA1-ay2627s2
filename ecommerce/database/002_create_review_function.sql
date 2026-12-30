@@ -47,7 +47,8 @@ BEGIN
     END IF;
 
     -- Validate review text
-    IF p_review_text IS NULL OR TRIM(p_review_text) = '' THEN
+    IF p_review_text IS NULL
+    OR p_review_text !~ '[^[:space:]]' THEN
         RAISE EXCEPTION 'Review text cannot be empty';
     END IF;
 
