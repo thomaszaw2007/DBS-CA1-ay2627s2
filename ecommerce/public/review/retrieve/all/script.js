@@ -40,15 +40,13 @@ async function loadReviews() {
 function renderReviews(reviews) {
     const container = document.getElementById("reviewList");
 
-    if (!container) {
-        console.error("Review container not found.");
-        return;
-    }
+    if (!container) return;
 
     container.replaceChildren();
 
     if (reviews.length === 0) {
-        container.textContent = "You have not submitted any reviews.";
+        container.textContent =
+            "You have not submitted any reviews.";
         return;
     }
 
@@ -65,26 +63,55 @@ function renderReviews(reviews) {
         const comment = document.createElement("p");
         comment.textContent = review.reviewText;
 
-        // Create edit link
-const editLink = document.createElement("a");
-editLink.textContent = "Edit Review";
-editLink.className = "btn-edit";
-editLink.href = `/review/update?id=${encodeURIComponent(review.reviewId)}`;
+        // Display review creation and update dates
+        const createdDate = document.createElement("p");
 
-// Create delete link
-const deleteLink = document.createElement("a");
-deleteLink.textContent = "Delete Review";
-deleteLink.className = "btn-delete";
-deleteLink.href = `/review/delete?id=${encodeURIComponent(review.reviewId)}`;
+        createdDate.textContent = review.createdAt
+            ? "Posted: " + new Date(review.createdAt).toLocaleString("en-SG")
+            : "";
 
-// Group review actions
-const actions = document.createElement("div");
-actions.className = "review-actions";
+        const updatedDate = document.createElement("p");
 
-actions.append(editLink, " | ", deleteLink);
+        updatedDate.textContent = review.updatedAt
+            ? "Last updated: " + new Date(review.updatedAt).toLocaleString("en-SG")
+            : "";
 
-// Display review card
-card.append(product, rating, comment, actions);
-container.appendChild(card);
+        // View product
+        const viewLink = document.createElement("a");
+        viewLink.textContent = "View Product";
+        viewLink.href =
+            `/product/retrieve/detail/?id=${review.productId}`;
+
+        // Edit review
+        const editLink = document.createElement("a");
+        editLink.textContent = "Edit Review";
+        editLink.className = "btn-edit";
+        editLink.href = `/review/update?id=${review.reviewId}`;
+
+        // Delete review
+        const deleteLink = document.createElement("a");
+        deleteLink.textContent = "Delete Review";
+        deleteLink.className = "btn-delete";
+        deleteLink.href = `/review/delete?id=${review.reviewId}`;
+
+        const actions = document.createElement("div");
+        actions.className = "review-actions";
+
+        actions.append(
+            viewLink, " | ",
+            editLink, " | ",
+            deleteLink
+        );
+
+        card.append(
+            product,
+            rating,
+            comment,
+            createdDate,
+            updatedDate,
+            actions
+        );
+
+        container.appendChild(card);
     });
 }
