@@ -19,22 +19,26 @@ const getProductById = async (id) => {
 
 const getProductWithReviews = async (id) => {
     const product = await query(
-        "SELECT * FROM public.product WHERE id = $1",
+        `SELECT p.*,
+            COUNT(r.id) AS review_count,
+            ROUND(AVG(r.rating), 1) AS average_rating
+        FROM public.product p
+        LEFT JOIN public.review r
+            ON p.id = r.product_id
+        WHERE p.id = $1
+        GROUP BY p.id`,
         [id]
     );
 
     const reviews = await query(
-        `SELECT
-            r.id,
-            r.member_id,
-            r.rating,
-            r.review_text,
-            r.updated_at,
-            m.username AS member_username
+        `SELECT r.id, r.member_id, r.rating,
+                r.review_text, r.updated_at,
+                m.username AS member_username
         FROM public.review r
-        JOIN public.member m ON r.member_id = m.id
+        JOIN public.member m
+            ON r.member_id = m.id
         WHERE r.product_id = $1
-        ORDER BY r.updated_at DESC`,
+        ORDER BY r.updated_at DESC, r.id DESC`,
         [id]
     );
 

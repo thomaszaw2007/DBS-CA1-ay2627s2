@@ -52,6 +52,18 @@ async function loadProduct() {
 
         const { product, reviews } = data;
 
+        const reviewCount = Number(product.reviewCount);
+        const reviewSummary = document.getElementById("reviewSummary");
+
+        if (reviewCount > 0) {
+            const averageRating = Number(product.averageRating).toFixed(1);
+
+            reviewSummary.textContent =
+                `Average Rating: ${averageRating}/5 (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})`;
+        } else {
+            reviewSummary.textContent = "No ratings yet.";
+        }
+
         document.getElementById("productName").textContent =
             product.name;
 
