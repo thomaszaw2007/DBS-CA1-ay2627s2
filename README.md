@@ -26,7 +26,7 @@ An e-commerce application developed for ST0525 Database Systems CA1 using Node.j
 1. Create a new PostgreSQL database named ecommerce if one does not already exist.
 2. For a fresh database, execute CreateDbTable.sql.
 3. Execute SeedData.sql to insert the initial data.
-4. Execute the SQL files inside ecommerce/database in numerical order from 001 to 011.
+4. Execute the SQL files inside ecommerce/database in numerical order from 001 to 013.
 
 Do not repeat the initial database setup on an existing working database.
 
