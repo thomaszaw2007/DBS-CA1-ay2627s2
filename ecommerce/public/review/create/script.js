@@ -17,22 +17,14 @@ async function createReview(rating, reviewText) {
         localStorage.getItem("selectedProductId")
     );
 
-    rating = Number(rating);
+   rating = rating === "" ? null : Number(rating);
 
     if (!Number.isInteger(productId) || productId <= 0) {
         alert("Please select a product.");
         return;
     }
 
-    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-        alert("Please select a rating between 1 and 5.");
-        return;
-    }
 
-    if (typeof reviewText !== "string" || !reviewText.trim()) {
-        alert("Please enter your review.");
-        return;
-    }
 
     try {
         const response = await fetch("/api/review/create", {
@@ -44,7 +36,7 @@ async function createReview(rating, reviewText) {
             body: JSON.stringify({
                 productId,
                 rating,
-                reviewText: reviewText.trim()
+                reviewText: reviewText
             })
         });
 

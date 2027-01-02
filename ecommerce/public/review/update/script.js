@@ -21,7 +21,7 @@ async function updateReview(reviewId, rating, reviewText) {
     const token = localStorage.getItem("token");
 
     reviewId = Number(reviewId);
-    rating = Number(rating);
+    rating = rating === "" ? null : Number(rating);
 
     // Validate review ID
     if (!Number.isInteger(reviewId) || reviewId <= 0) {
@@ -29,17 +29,7 @@ async function updateReview(reviewId, rating, reviewText) {
         return;
     }
 
-    // Validate rating
-    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-        alert("Rating must be between 1 and 5.");
-        return;
-    }
 
-    // Validate review text
-    if (typeof reviewText !== "string" || !reviewText.trim()) {
-        alert("Review text cannot be empty.");
-        return;
-    }
 
     try {
         const response = await fetch(`/api/review/update/${reviewId}`, {
@@ -50,7 +40,7 @@ async function updateReview(reviewId, rating, reviewText) {
             },
             body: JSON.stringify({
                 rating,
-                reviewText: reviewText.trim()
+                reviewText: reviewText
             })
         });
 
