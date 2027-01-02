@@ -300,7 +300,7 @@ function createCommentForm(reviewId, parentCommentId, refresh) {
         ? "Write a reply..."
         : "Write a comment...";
 
-    input.required = true;
+
 
     const button = document.createElement("button");
 

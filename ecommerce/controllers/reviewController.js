@@ -1,7 +1,11 @@
 const reviewModel = require("../models/reviewModel");
 
 // Validate positive integer IDs
-const isValidId = (id) => Number.isSafeInteger(id) && id > 0;
+const isValidId = (id) => {
+    return Number.isInteger(id)
+        && id > 0
+        && id <= 2147483647;
+};
 
 // Validate review input
 const isValidReview = (rating, reviewText) => {
